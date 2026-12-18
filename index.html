@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Sample Demos</title>
+<style>
+:root { --ink:#1a1a18; --soft:#575650; --line:#e6e4dd; --bg:#faf9f5; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+.banner { background:#fff4d6; border-bottom:1px solid #ecd9a0; padding:10px 16px; text-align:center; font-size:14px; }
+main { max-width:860px; margin:0 auto; padding:28px 16px 48px; }
+h1 { margin:0 0 8px; font-size:24px; }
+.lead { margin:0 0 24px; color:var(--soft); font-size:15px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:14px; }
+.card { display:flex; align-items:flex-start; gap:14px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; text-decoration:none; color:inherit; min-height:44px; min-width:0; overflow-wrap:break-word; transition:border-color .15s; }
+.card > div { min-width:0; }
+.card:hover { border-color:#8a867a; }
+.card:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.badge { width:40px; height:40px; border-radius:10px; color:#fff; display:grid; place-items:center; font-weight:700; flex-shrink:0; font-size:16px; }
+h2 { margin:0 0 4px; font-size:17px; }
+p { margin:0; color:var(--soft); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="banner" role="note">Interactive demos using synthetic sample data only. Not a finished product.</div>
+<main>
+  <h1>Interactive Workflow Demos</h1>
+  <p class="lead">Select a workflow below to preview how sample documents are processed.</p>
+  <div class="grid">
+      <a class="card" href="./01-freight-invoice-audit/index.html"><div class="badge" style="background:#C2410C">F</div><div><h2>FreightAudit AI</h2><p>Carrier invoice pre-audit · Rate-con vs. Invoice</p></div></a>
+      <a class="card" href="./02-commercial-pc-policy-check/index.html"><div class="badge" style="background:#1D4ED8">P</div><div><h2>PolicyCheck Pro</h2><p>Commercial renewal policy check · Binder vs. Carrier PDF</p></div></a>
+      <a class="card" href="./03-customs-trade-doc-match/index.html"><div class="badge" style="background:#0F766E">C</div><div><h2>ClearDoc 3-Way</h2><p>Commercial Invoice · Packing List · Bill of Lading</p></div></a>
+      <a class="card" href="./04-india-qcommerce-recon/index.html"><div class="badge" style="background:#7C3AED">Q</div><div><h2>QuickRecon India</h2><p>Blinkit · Zepto · Instamart PO-GRN &amp; RTO Audit</p></div></a>
+      <a class="card" href="./05-wholesale-rfq-quoting/index.html"><div class="badge" style="background:#B45309">Q</div><div><h2>QuoteFast RFQ</h2><p>Inbound sales@ RFQs · PDF/Email -&gt; Matched SKU Quote</p></div></a>
+      <a class="card" href="./06-construction-spec-submittals/index.html"><div class="badge" style="background:#0369A1">S</div><div><h2>SpecLog AI</h2><p>CSI MasterFormat submittal extraction · Addendum diffing</p></div></a>
+      <a class="card" href="./07-healthcare-staffing-credentialing/index.html"><div class="badge" style="background:#0F766E">C</div><div><h2>CredFlow Track</h2><p>Clinician compliance · Expiring credentials &amp; packet status</p></div></a>
+      <a class="card" href="./08-cpa-ca-doc-chasing/index.html"><div class="badge" style="background:#2563EB">C</div><div><h2>CloseGate Docs</h2><p>Month-end intake · Doc chasing &amp; work-readiness gate</p></div></a>
+      <a class="card" href="./09-dental-insurance-verification/index.html"><div class="badge" style="background:#0369A1">V</div><div><h2>VerifyDent RCM</h2><p>Pre-appointment benefit check · Synthetic sample schedule</p></div></a>
+      <a class="card" href="./10-pi-law-medical-chronologies/index.html"><div class="badge" style="background:#4338CA">C</div><div><h2>ChronoBrief AI</h2><p>Medical chronologies &amp; specials · Synthetic sample cases</p></div></a>
+  </div>
+</main>
+</body>
+</html>
