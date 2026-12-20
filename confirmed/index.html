@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Order Confirmation &amp; Next Steps</title>
+<style>
+:root {
+  --ink: #1A1A18;
+  --soft: #52514A;
+  --line: #E2DFD6;
+  --bg: #FAF9F5;
+  --card: #FFFFFF;
+  --accent: #0F766E;
+  --ok-bg: #ECFDF5;
+  --ok-fg: #065F46;
+  --ok-bd: #A7F3D0;
+  --banner-bg: #FFF4D6;
+  --banner-bd: #E5CD86;
+  --banner-fg: #523904;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+.banner {
+  background: var(--banner-bg);
+  border-bottom: 1px solid var(--banner-bd);
+  color: var(--banner-fg);
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 16px 56px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px 20px;
+  margin-bottom: 16px;
+}
+.status-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-bd);
+  color: var(--ok-fg);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+h1 {
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+.lead {
+  margin: 0 0 14px;
+  color: var(--soft);
+  font-size: 15px;
+}
+.ref-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #F4F2EB;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ref-box[hidden] { display: none; }
+h2 {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 10px;
+  background: #FAF9F5;
+  border: 1px solid var(--line);
+}
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-body { min-width: 0; }
+.step-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 3px;
+}
+.step-desc {
+  font-size: 14px;
+  color: var(--soft);
+  margin: 0;
+}
+.guarantee {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-bd);
+  color: var(--ok-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14px;
+  margin-top: 14px;
+}
+.guarantee strong { display: block; margin-bottom: 4px; font-size: 15px; }
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.note-tile {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  background: #FAF9F5;
+}
+.note-tile h3 {
+  font-size: 13px;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+.note-tile p {
+  font-size: 13px;
+  margin: 0;
+  color: var(--soft);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.btn-primary { background: var(--accent); color: #FFFFFF; }
+.btn-secondary { background: var(--card); color: var(--ink); border-color: #C9C5B9; }
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.foot {
+  text-align: center;
+  font-size: 12px;
+  color: var(--soft);
+  line-height: 1.5;
+  margin-top: 12px;
+}
+@media (max-width: 560px) {
+  .note-grid { grid-template-columns: minmax(0, 1fr); }
+  .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="banner" role="note">Demo with sample data. This shows how it will work, not a finished product.</div>
+<main>
+  <section class="card">
+    <div class="status-icon" aria-hidden="true">&#10003;</div>
+    <h1>Thank you — your founding order step is confirmed</h1>
+    <p class="lead">
+      Razorpay handles payment verification and emails your official receipt directly with the exact amount,
+      currency, and transaction reference. This public confirmation page stores zero personal or payment data.
+    </p>
+    <div class="ref-box" id="pay-ref" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>What happens next</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">48-hour requirements intake call</div>
+          <p class="step-desc">
+            Within 48 hours, we schedule a short 20-minute scoping call to confirm your exact input files,
+            exception rules, output format, and acceptance checklist.
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Sample-file kickoff (zero sensitive data needed first)</div>
+          <p class="step-desc">
+            We start by validating against redacted or synthetic sample files. For healthcare and legal workflows,
+            written NDA and HIPAA BAA agreements are signed before any live PHI is shared.
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Promised delivery timeline</div>
+          <p class="step-desc">
+            Standard B2B document workflows target <strong>30-day delivery</strong>. Healthcare and legal workflows
+            target <strong>60-day delivery</strong> to allow security, BAA, and accuracy review gates.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-grid">
+      <div class="note-tile">
+        <h3>Standard B2B Workflows</h3>
+        <p>30-day promised delivery milestone with weekly walkthrough checkpoints.</p>
+      </div>
+      <div class="note-tile">
+        <h3>Healthcare &amp; Legal Workflows</h3>
+        <p>60-day promised delivery milestone after NDA &amp; HIPAA BAA sign-off.</p>
+      </div>
+    </div>
+
+    <div class="guarantee" role="note">
+      <strong>Written full-refund guarantee</strong>
+      If the agreed workflow is not delivered on the promised schedule, you receive a full written refund —
+      every dollar back on USD orders, every rupee back on INR orders.
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="../index.html">Back to Interactive Demos</a>
+      <a class="btn btn-secondary" href="../01-freight-invoice-audit/index.html">Preview a Sample Demo</a>
+    </div>
+  </section>
+
+  <p class="foot">
+    Need to update your kickoff time? Reply directly inside your existing order thread or reference your
+    official Razorpay receipt ID.<br>
+    Note: This confirmation page is static and collects zero cookies, analytics, or personal information.
+  </p>
+</main>
+<script>
+(function () {
+  "use strict";
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var pid = params.get("razorpay_payment_id") || "";
+    if (/^pay_[A-Za-z0-9]{6,24}$/.test(pid)) {
+      var box = document.getElementById("pay-ref");
+      box.textContent = "Razorpay Reference: " + pid;
+      box.hidden = false;
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

@@ -3,80 +3,1055 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VerifyDent RCM demo</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>VerifyDent RCM — Interactive Proof Demo</title>
 <style>
-:root { --ink:#1a1a18; --soft:#6b6a65; --line:#e6e4dd; --bg:#faf9f5; --accent:#0369A1; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
-.banner { background:#fff4d6; border-bottom:1px solid #ecd9a0; padding:10px 16px; text-align:center; font-size:14px; }
-main { max-width:760px; margin:0 auto; padding:24px 16px 48px; }
-header { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
-.mark { width:40px; height:40px; border-radius:10px; background:var(--accent); color:#fff; display:grid; place-items:center; font-weight:700; }
-h1 { font-size:20px; margin:0; } .sub { color:var(--soft); font-size:14px; }
-button { margin-left:auto; background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 18px; min-height:44px; font:inherit; font-weight:600; cursor:pointer; }
-button:disabled { opacity:.55; cursor:default; }
-table { width:100%; border-collapse:separate; border-spacing:0; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
-td { padding:12px 14px; border-top:1px solid var(--line); } tr:first-child td { border-top:0; }
-td.amount { text-align:right; font-variant-numeric:tabular-nums; } td.note { color:var(--soft); font-size:14px; }
-td.status { text-align:right; font-size:14px; color:var(--soft); min-width:120px; } td.status.done { color:#0a7d4f; font-weight:600; }
-.total { margin-top:16px; display:flex; justify-content:space-between; font-size:18px; font-weight:600; }
-.total span:last-child { font-variant-numeric:tabular-nums; }
-@media (max-width:560px) {
-  tr { display:block; padding:12px 14px; border-top:1px solid var(--line); }
-  tr:first-child { border-top:0; }
-  td { display:block; padding:2px 0; border:0; text-align:left; min-width:0; overflow-wrap:anywhere; }
-  td.amount, td.status { text-align:left; min-width:0; }
-  button { margin-left:0; width:100%; }
+:root {
+  --ink: #1A1A18;
+  --soft: #52514A;
+  --muted: #66655D;
+  --line: #E2DFD6;
+  --line-strong: #C9C5B9;
+  --bg: #FAF9F5;
+  --card: #FFFFFF;
+  --accent: #0369A1;
+  --ok-bg: #ECFDF5;
+  --ok-fg: #065F46;
+  --ok-bd: #A7F3D0;
+  --err-bg: #FEF2F2;
+  --err-fg: #991B1B;
+  --err-bd: #FECACA;
+  --warn-bg: #FFFBEB;
+  --warn-fg: #78350F;
+  --warn-bd: #FDE68A;
+  --banner-bg: #FFF4D6;
+  --banner-bd: #E5CD86;
+  --banner-fg: #523904;
+  --radius: 12px;
+  --shadow-lg: 0 20px 50px rgba(26, 26, 24, 0.18);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.banner {
+  background: var(--banner-bg);
+  border-bottom: 1px solid var(--banner-bd);
+  color: var(--banner-fg);
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 18px 14px 56px;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.back-link:hover { border-color: var(--line-strong); }
+.back-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+.hero {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.hero-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+.mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.hero-text { min-width: 0; flex: 1; }
+h1 {
+  font-size: 21px;
+  line-height: 1.25;
+  margin: 0 0 4px;
+  overflow-wrap: break-word;
+}
+.sub {
+  color: var(--soft);
+  font-size: 14px;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+.compliance-pill {
+  margin-top: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-bd);
+  color: var(--ok-fg);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.compliance-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ok-fg);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+.controls {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s, border-color .15s, background .15s;
+  text-decoration: none;
+  max-width: 100%;
+}
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.btn-primary { background: var(--accent); color: #FFFFFF; }
+.btn-secondary { background: var(--card); color: var(--ink); border-color: var(--line-strong); }
+.btn-secondary:hover { background: #F4F2EB; }
+.btn-ghost { background: #F4F2EB; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--line-strong); }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft);
+  margin-bottom: 4px;
+}
+.kpi-val {
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.progress-wrap {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft);
+  margin-bottom: 6px;
+}
+.progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #ECE9E0;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width .3s ease;
+}
+.hint {
+  font-size: 13px;
+  color: var(--soft);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.list-wrap {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.row-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.72fr) minmax(0, 0.95fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+  transition: background .15s;
+  cursor: pointer;
+  min-width: 0;
+}
+.row-item:first-child { border-top: 0; }
+.row-item:hover { background: #FAF8F2; }
+.row-item.active { background: #F5F2E9; box-shadow: inset 3px 0 0 var(--accent); }
+.row-main { min-width: 0; }
+.row-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.row-note {
+  font-size: 13px;
+  color: var(--soft);
+  margin-top: 3px;
+  overflow-wrap: break-word;
+}
+.row-amount {
+  text-align: right;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.row-status {
+  text-align: right;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.row-status.working { color: var(--warn-fg); }
+.row-status.done { color: var(--ok-fg); }
+.status-chip {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #F1EFE8;
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.row-status.working .status-chip {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-bd);
+  color: var(--warn-fg);
+}
+.row-status.done .status-chip {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-bd);
+  color: var(--ok-fg);
+}
+.inspect-btn {
+  min-height: 44px;
+  min-width: 78px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.inspect-btn:hover { border-color: var(--accent); color: var(--accent); }
+.inspect-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.total-bar {
+  margin-top: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.total-label { font-size: 16px; font-weight: 700; }
+.total-value { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); }
+.foot-note {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--soft);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Proof Inspector Drawer */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 18, 0.48);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.backdrop.open { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(560px, 100vw);
+  background: var(--card);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform .22s ease;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  background: #FAF9F5;
+}
+.drawer-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.drawer-title {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+.close-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.close-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.drawer-body {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+  min-width: 0;
+}
+.citation-box {
+  background: #F4F2EB;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--ink);
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.citation-box strong { color: var(--ink); }
+.summary-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+.sev-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge-high { background: var(--err-bg); border: 1px solid var(--err-bd); color: var(--err-fg); }
+.badge-medium { background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn-fg); }
+.badge-low { background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok-fg); }
+.badge-neutral { background: #F1EFE8; border: 1px solid var(--line); color: var(--ink); }
+
+.compare-head {
+  font-size: 13px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.compare-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.compare-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--card);
+}
+.compare-card.mismatch { border-color: var(--err-bd); background: #FFFAFA; }
+.compare-card.missing { border-color: var(--warn-bd); background: #FFFCF2; }
+.compare-card.match { border-color: var(--ok-bd); background: #F8FEFB; }
+.compare-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.compare-field { font-size: 13px; font-weight: 700; color: var(--ink); }
+.state-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.state-match { background: var(--ok-bg); color: var(--ok-fg); }
+.state-mismatch { background: var(--err-bg); color: var(--err-fg); }
+.state-missing { background: var(--warn-bg); color: var(--warn-fg); }
+.side-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.side-box {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 9px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.side-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft);
+  margin-bottom: 2px;
+}
+.side-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Action Draft Panel inside Drawer */
+.draft-panel {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #FAF9F5;
+  padding: 12px;
+  margin-top: 12px;
+}
+.draft-panel[hidden] { display: none; }
+.draft-meta {
+  font-size: 12px;
+  color: var(--soft);
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.draft-meta strong { color: var(--ink); }
+.draft-pre {
+  margin: 0;
+  padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  max-width: 100%;
+}
+.draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.copy-feedback {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ok-fg);
+  align-self: center;
+}
+.drawer-foot {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: #FAF9F5;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.drawer-foot .btn { flex: 1 1 140px; }
+.nav-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+.nav-row .btn { flex: 1; }
+
+@media (max-width: 680px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-grid .kpi:last-child { grid-column: 1 / -1; }
+  .row-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px;
+  }
+  .row-amount, .row-status { text-align: left; }
+  .inspect-btn { width: 100%; }
+  .controls .btn { flex: 1 1 calc(50% - 4px); }
+  .controls .btn-primary { flex: 1 1 100%; }
+  .side-grid { grid-template-columns: minmax(0, 1fr); }
+  .drawer {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100vw;
+    height: min(92vh, 760px);
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 16px 16px 0 0;
+    transform: translateY(105%);
+  }
+  .drawer.open { transform: translateY(0); }
 }
 </style>
 </head>
 <body>
 <div class="banner" role="note">Demo with sample data. This shows how it will work, not a finished product.</div>
 <main>
-<header>
-<div class="mark" aria-hidden="true">V</div>
-<div><h1>VerifyDent RCM</h1><div class="sub">Pre-appointment benefit check · Synthetic sample schedule</div></div>
-<button id="go" type="button">Verify schedule</button>
-</header>
-<table><tbody id="rows"><tr><td>Appt #P-201 · Crown D2740</td><td class="note">5-yr replacement clause · prior crown 2023</td><td class="amount">$1,480.00</td><td class="status"></td></tr><tr><td>Appt #P-204 · Implant D6010</td><td class="note">12-mo waiting period ends next month</td><td class="amount">$2,650.00</td><td class="status"></td></tr><tr><td>Appt #P-209 · SRP D4341 (4 quads)</td><td class="note">Requires perio chart + FMX attachment</td><td class="amount">$1,320.00</td><td class="status"></td></tr><tr><td>Appt #P-215 · Bridge D6245</td><td class="note">$640 annual max remaining · collect diff</td><td class="amount">$3,100.00</td><td class="status"></td></tr><tr><td>Appt #P-218 · Endo D3330 Molar</td><td class="note">Active plan · 80% coverage confirmed</td><td class="amount">$1,290.00</td><td class="status"></td></tr><tr><td>Appt #P-222 · Nightguard D9944</td><td class="note">Non-covered exclusion flagged pre-visit</td><td class="amount">$680.00</td><td class="status"></td></tr></tbody></table>
-<div class="total"><span>Production protected</span><span id="total">$0.00</span></div>
+  <div class="topbar">
+    <a class="back-link" href="../index.html">&larr; All Demos</a>
+    <span class="tag-pill">Zero PHI · CDT · Interactive Proof</span>
+  </div>
+
+  <section class="hero" aria-labelledby="demo-title">
+    <div class="hero-head">
+      <div class="mark" aria-hidden="true">V</div>
+      <div class="hero-text">
+        <h1 id="demo-title">VerifyDent RCM</h1>
+        <p class="sub">Pre-appointment benefit check · Synthetic sample schedule</p>
+      </div>
+    </div>
+    <div class="compliance-pill" role="note"><span class="dot" aria-hidden="true"></span>Synthetic sample schedule only · Zero real PHI · NDA &amp; HIPAA BAA signed before any live workflow.</div>
+    <div class="controls">
+      <button id="go" class="btn btn-primary" type="button">Verify schedule</button>
+      <button id="reset" class="btn btn-secondary" type="button">Reset</button>
+      <button id="export-csv" class="btn btn-ghost" type="button">Download Sample CSV</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Sample summary metrics">
+    <div class="kpi">
+      <div class="kpi-label">Rows processed</div>
+      <div class="kpi-val" id="kpi-count">0 / 6</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Evidence citations</div>
+      <div class="kpi-val">6 / 6 ready</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Production protected</div>
+      <div class="kpi-val" id="kpi-total">$0.00</div>
+    </div>
+  </section>
+
+  <div class="progress-wrap" aria-live="polite">
+    <div class="progress-meta">
+      <span id="progress-label">Ready — click “Verify schedule” or tap any row to inspect proof</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+  </div>
+
+  <div class="hint">
+    <span>Tap any row below to open the <strong>Proof Inspector</strong> and preview its action draft.</span>
+  </div>
+
+  <div class="list-wrap" id="rows" role="list"></div>
+
+  <div class="total-bar">
+    <span class="total-label">Production protected</span>
+    <span class="total-value" id="total">$0.00</span>
+  </div>
+
+  <p class="foot-note">
+    Synthetic sample data only. Zero live network calls, zero uploads, zero real customer or patient records.<br>
+    CSV export and draft previews run entirely in your browser.
+  </p>
 </main>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-head">
+    <div style="min-width:0">
+      <div class="drawer-kicker" id="drawer-kicker">Proof Inspector</div>
+      <h2 class="drawer-title" id="drawer-title">Select a row</h2>
+    </div>
+    <button class="close-btn" id="drawer-close" type="button" aria-label="Close Proof Inspector">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawer-body">
+    <div class="sev-row" id="drawer-badges"></div>
+    <div class="citation-box" id="drawer-citation"></div>
+    <p class="summary-text" id="drawer-summary"></p>
+
+    <h3 class="compare-head">Side-by-Side Evidence Comparison</h3>
+    <div class="compare-list" id="drawer-compare"></div>
+
+    <div class="draft-panel" id="draft-panel" hidden>
+      <div class="draft-meta" id="draft-meta"></div>
+      <pre class="draft-pre" id="draft-pre"></pre>
+      <div class="draft-actions">
+        <button class="btn btn-primary" id="copy-draft" type="button">Copy Sample Draft</button>
+        <button class="btn btn-secondary" id="hide-draft" type="button">Hide Draft</button>
+        <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-primary" id="toggle-draft" type="button">Preview Estimate Note</button>
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="prev-row" type="button">&larr; Prev Row</button>
+      <button class="btn btn-secondary" id="next-row" type="button">Next Row &rarr;</button>
+    </div>
+  </div>
+</aside>
+
 <script>
-var AMOUNTS = [1480.0, 2650.0, 1320.0, 3100.0, 1290.0, 680.0], STATUSES = ["Checking EDI 270/271", "Verified \u00b7 Flag attached"], CURRENCY_SYM = "$", CURRENCY_LOCALE = "en-US";
-var rows = document.querySelectorAll("#rows tr"), tot = document.getElementById("total"), go = document.getElementById("go");
-var timers = [];
-function fmt(n) { return CURRENCY_SYM + n.toLocaleString(CURRENCY_LOCALE, {minimumFractionDigits:2, maximumFractionDigits:2}); }
-function clearTimers() { while (timers.length) { clearTimeout(timers.pop()); } }
-function resetDemo() {
-  clearTimers();
-  Array.prototype.forEach.call(rows, function (row) {
-    var cell = row.querySelector(".status");
-    cell.textContent = "";
-    cell.classList.remove("done");
-  });
-  tot.textContent = fmt(0);
-}
-go.addEventListener("click", function () {
-  resetDemo();
-  go.disabled = true;
-  var sum = 0, doneCount = 0;
-  Array.prototype.forEach.call(rows, function (row, i) {
-    var cell = row.querySelector(".status");
-    STATUSES.forEach(function (status, s) {
-      var id = setTimeout(function () {
-        cell.textContent = status;
-        if (s === STATUSES.length - 1) {
-          cell.classList.add("done");
-          sum += AMOUNTS[i];
-          tot.textContent = fmt(sum);
-          doneCount += 1;
-          if (doneCount === rows.length) { go.disabled = false; go.textContent = "Replay"; }
-        }
-      }, 350 * i + 700 * s + 200);
-      timers.push(id);
+(function () {
+  "use strict";
+  var DATA = {"slug": "09-dental-insurance-verification", "title": "VerifyDent RCM", "subtitle": "Pre-appointment benefit check · Synthetic sample schedule", "button": "Verify schedule", "total_label": "Production protected", "currency": "USD", "currency_sym": "$", "currency_locale": "en-US", "statuses": ["Checking EDI 270/271", "Verified · Flag attached"], "left_doc": "Planned Procedure (PMS)", "right_doc": "EDI 271 Benefit Breakdown", "draft_label": "Preview Estimate Note", "draft_btn": "Estimate Note", "rows": [{"index": 0, "name": "Appt #P-201 · Crown D2740", "amount_text": "$1,480.00", "amount_num": 1480.0, "note": "5-yr replacement clause · prior crown 2023", "id": "P-201", "badge": "5-Yr Rule", "severity": "high", "citation": "EDI 271 Frequency Table · CDT D2740 (Tooth #19)", "impact": "$1,480.00 at risk", "checks": [["Plan status", "Active · PPO Tier 1", "Verified", "match"], ["Major coverage %", "50% after deductible", "Confirmed", "match"], ["Replacement clause", "1 per 5 years", "Prior crown paid 2023 (deny risk)", "mismatch"], ["Pre-visit action", "Verify fracture/necessity", "Flagged 48h pre-appt", "mismatch"]], "summary": "Prior crown paid on same tooth in 2023 triggers payer's 5-year replacement clause denial risk unless medical necessity applies.", "draft_to": "Front Desk & Patient Packet (synthetic)", "draft_subject": "Pre-Visit Financial Note · Synthetic Appt P-201 (D2740 Frequency Clause)", "draft_body": "Hello Synthetic Patient Record P-201,\n\nBefore your upcoming crown appointment (CDT D2740), our benefit check flagged a 5-year replacement rule because a prior crown was billed in 2023.\n\nOur treatment coordinator will review estimated out-of-pocket options and documentation requirements with you prior to starting care.\n\nPatient Care Coordinator (sample)"}, {"index": 1, "name": "Appt #P-204 · Implant D6010", "amount_text": "$2,650.00", "amount_num": 2650.0, "note": "12-mo waiting period ends next month", "id": "P-204", "badge": "Waiting Period", "severity": "high", "citation": "EDI 271 Effective Date · CDT D6010 Implant", "impact": "$2,650.00 at risk", "checks": [["Major waiting period", "12 months from eff. date", "11 months elapsed", "mismatch"], ["Eligible date", "1st of next month", "Reschedule avoids denial", "mismatch"], ["Implant benefit", "Covered 50% post-wait", "Annual max $1,500", "match"], ["Production protected", "$2,650.00", "Front desk alerted", "match"]], "summary": "12-month waiting period for major services ends next month; shifting the appointment avoids a full denial.", "draft_to": "Treatment Coordinator (synthetic)", "draft_subject": "Schedule Alert · Appt P-204 Implant D6010 Waiting Period", "draft_body": "Internal Note (Synthetic Sample):\n\nPatient P-204's 12-month waiting period for CDT D6010 ends next month. Offer to move placement date past eligibility cutoff so 50% benefit applies.\n\nVerification Desk (sample)"}, {"index": 2, "name": "Appt #P-209 · SRP D4341 (4 quads)", "amount_text": "$1,320.00", "amount_num": 1320.0, "note": "Requires perio chart + FMX attachment", "id": "P-209", "badge": "Attachment Req", "severity": "medium", "citation": "Payer Narrative Rules · CDT D4341 (4 Quads)", "impact": "$1,320.00 claim", "checks": [["SRP Benefit %", "80% Periodontics", "No waiting period", "match"], ["Required attachments", "Perio chart + FMX x-rays", "Pending upload check", "missing"], ["Pocket depth rule", ">= 4mm documented", "Charting reminder set", "match"], ["Claim first-pass odds", "High w/ attachments", "Flag attached to PMS", "match"]], "summary": "Active 80% benefit confirmed; payer mandates current 6-point perio chart and FMX x-rays on claim submission.", "draft_to": "Hygiene & Billing Desk (synthetic)", "draft_subject": "Claim Checklist · Appt P-209 SRP D4341 Attachments", "draft_body": "Internal Note (Synthetic Sample):\n\nAttach current 6-point perio chart + diagnostic FMX x-rays when submitting CDT D4341 (4 quads) to prevent automatic request-for-info delay.\n\nVerification Desk (sample)"}, {"index": 3, "name": "Appt #P-215 · Bridge D6245", "amount_text": "$3,100.00", "amount_num": 3100.0, "note": "$640 annual max remaining · collect diff", "id": "P-215", "badge": "Max Cap $640", "severity": "high", "citation": "EDI 271 Accumulator · CDT D6245 Bridge", "impact": "$3,100.00 production", "checks": [["Plan fee estimate", "$3,100.00", "In-network negotiated", "match"], ["Remaining annual max", "$640.00 left", "Benefit caps early", "mismatch"], ["Estimated patient share", "$2,460.00 pre-visit", "Collect / finance pre-op", "mismatch"], ["AR write-off avoided", "High surprise-bill risk", "Flagged pre-visit", "match"]], "summary": "Only $640.00 remains on the patient's annual maximum, leaving an estimated $2,460.00 balance to discuss before treatment.", "draft_to": "Financial Coordinator (synthetic)", "draft_subject": "Annual Max Alert · Appt P-215 Bridge D6245 ($640 Remaining)", "draft_body": "Hello Synthetic Record P-215,\n\nQuick pre-visit transparency note: $640.00 remains on your plan's annual maximum for this year. We will walk through your updated estimate and payment options before beginning Bridge treatment.\n\nPatient Care Coordinator (sample)"}, {"index": 4, "name": "Appt #P-218 · Endo D3330 Molar", "amount_text": "$1,290.00", "amount_num": 1290.0, "note": "Active plan · 80% coverage confirmed", "id": "P-218", "badge": "80% Confirmed", "severity": "low", "citation": "EDI 271 Response · CDT D3330 Molar Endo", "impact": "$1,290.00 verified", "checks": [["Active coverage", "Verified today", "PPO Active", "match"], ["Endo coverage %", "80% (Deductible met)", "$0 deductible remaining", "match"], ["Frequency limit", "No prior claim", "Eligible", "match"], ["Est. insurance pay", "$1,032.00 (80%)", "Patient est. $258.00", "match"]], "summary": "Active coverage verified with deductible already met; 80% benefit applies cleanly with no exclusions.", "draft_to": "Front Desk Summary (synthetic)", "draft_subject": "Verified Benefit Summary · Appt P-218 D3330", "draft_body": "Internal Note (Synthetic Sample):\n\nP-218 (CDT D3330 Molar Endo) cleared at 80% coverage, deductible met. Estimated insurance: $1,032.00 | Estimated patient portion: $258.00.\n\nVerification Desk (sample)"}, {"index": 5, "name": "Appt #P-222 · Nightguard D9944", "amount_text": "$680.00", "amount_num": 680.0, "note": "Non-covered exclusion flagged pre-visit", "id": "P-222", "badge": "Excluded Code", "severity": "high", "citation": "EDI 271 Exclusions Table · CDT D9944", "impact": "$680.00 out-of-pocket", "checks": [["Nightguard CDT D9944", "Occlusal guard hard", "Plan non-covered exclusion", "mismatch"], ["Insurance payment", "$0.00 expected", "Avoid false estimate", "mismatch"], ["Patient communication", "Required pre-visit", "Self-pay quote ready", "match"], ["Write-off prevented", "$680.00", "Flagged 48h early", "match"]], "summary": "Hard occlusal nightguard (D9944) is explicitly excluded under this synthetic plan; prevents billing surprises.", "draft_to": "Synthetic Patient P-222 (sample)", "draft_subject": "Benefit Exclusion Notice · Nightguard D9944 ($680.00 Self-Pay)", "draft_body": "Hello Synthetic Record P-222,\n\nYour benefit summary indicates occlusal guards (CDT D9944) are not a covered plan benefit. Our self-pay fee is $680.00, and our desk is happy to review FSA/HSA payment options before your visit.\n\nPatient Care Coordinator (sample)"}]};
+  var rowsEl = document.getElementById("rows");
+  var goBtn = document.getElementById("go");
+  var resetBtn = document.getElementById("reset");
+  var exportBtn = document.getElementById("export-csv");
+  var totalEl = document.getElementById("total");
+  var kpiTotalEl = document.getElementById("kpi-total");
+  var kpiCountEl = document.getElementById("kpi-count");
+  var progressBar = document.getElementById("progress-bar");
+  var progressLabel = document.getElementById("progress-label");
+  var progressPct = document.getElementById("progress-pct");
+
+  var backdrop = document.getElementById("backdrop");
+  var drawer = document.getElementById("drawer");
+  var drawerClose = document.getElementById("drawer-close");
+  var drawerKicker = document.getElementById("drawer-kicker");
+  var drawerTitle = document.getElementById("drawer-title");
+  var drawerBadges = document.getElementById("drawer-badges");
+  var drawerCitation = document.getElementById("drawer-citation");
+  var drawerSummary = document.getElementById("drawer-summary");
+  var drawerCompare = document.getElementById("drawer-compare");
+  var toggleDraftBtn = document.getElementById("toggle-draft");
+  var draftPanel = document.getElementById("draft-panel");
+  var draftMeta = document.getElementById("draft-meta");
+  var draftPre = document.getElementById("draft-pre");
+  var copyDraftBtn = document.getElementById("copy-draft");
+  var hideDraftBtn = document.getElementById("hide-draft");
+  var copyFeedback = document.getElementById("copy-feedback");
+  var prevRowBtn = document.getElementById("prev-row");
+  var nextRowBtn = document.getElementById("next-row");
+
+  var timers = [];
+  var activeIdx = -1;
+  var completedCount = 0;
+  var runningSum = 0;
+  var rowState = DATA.rows.map(function () { return "idle"; });
+
+  function fmt(n) {
+    return DATA.currency_sym + Number(n).toLocaleString(DATA.currency_locale, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
     });
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function renderRows() {
+    rowsEl.textContent = "";
+    DATA.rows.forEach(function (item, idx) {
+      var row = el("div", "row-item");
+      row.setAttribute("role", "listitem");
+      row.setAttribute("data-idx", String(idx));
+      row.tabIndex = 0;
+
+      var main = el("div", "row-main");
+      main.appendChild(el("div", "row-title", item.name));
+      main.appendChild(el("div", "row-note", item.note));
+
+      var amt = el("div", "row-amount", item.amount_text);
+
+      var stWrap = el("div", "row-status");
+      var chip = el("span", "status-chip", "Pending");
+      stWrap.appendChild(chip);
+
+      var btn = el("button", "inspect-btn", "Inspect");
+      btn.type = "button";
+      btn.setAttribute("aria-label", "Inspect proof for " + item.name);
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        openDrawer(idx, false);
+      });
+
+      row.addEventListener("click", function () {
+        openDrawer(idx, false);
+      });
+      row.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          openDrawer(idx, false);
+        }
+      });
+
+      row.appendChild(main);
+      row.appendChild(amt);
+      row.appendChild(stWrap);
+      row.appendChild(btn);
+      rowsEl.appendChild(row);
+    });
+  }
+
+  function updateProgress() {
+    var pct = Math.round((completedCount / DATA.rows.length) * 100);
+    progressBar.style.width = pct + "%";
+    progressPct.textContent = pct + "%";
+    kpiCountEl.textContent = completedCount + " / " + DATA.rows.length;
+    totalEl.textContent = fmt(runningSum);
+    kpiTotalEl.textContent = fmt(runningSum);
+  }
+
+  function clearTimers() {
+    while (timers.length) {
+      clearTimeout(timers.pop());
+    }
+  }
+
+  function resetDemo() {
+    clearTimers();
+    completedCount = 0;
+    runningSum = 0;
+    goBtn.disabled = false;
+    goBtn.textContent = DATA.button;
+    progressLabel.textContent = "Ready — click “" + DATA.button + "” or tap any row to inspect proof";
+    Array.prototype.forEach.call(rowsEl.querySelectorAll(".row-item"), function (row, i) {
+      rowState[i] = "idle";
+      var st = row.querySelector(".row-status");
+      st.className = "row-status";
+      st.querySelector(".status-chip").textContent = "Pending";
+    });
+    updateProgress();
+  }
+
+  function runDemo() {
+    resetDemo();
+    goBtn.disabled = true;
+    progressLabel.textContent = "Running sample workflow...";
+    DATA.rows.forEach(function (item, i) {
+      var row = rowsEl.querySelectorAll(".row-item")[i];
+      var st = row.querySelector(".row-status");
+      var chip = st.querySelector(".status-chip");
+      DATA.statuses.forEach(function (label, s) {
+        var id = setTimeout(function () {
+          chip.textContent = label;
+          if (s === DATA.statuses.length - 1) {
+            st.className = "row-status done";
+            rowState[i] = "done";
+            completedCount += 1;
+            runningSum += item.amount_num;
+            updateProgress();
+            if (completedCount === DATA.rows.length) {
+              goBtn.disabled = false;
+              goBtn.textContent = "Replay";
+              progressLabel.textContent = "Complete — all 6 synthetic items processed. Tap any row to inspect evidence.";
+            }
+          } else {
+            st.className = "row-status working";
+            rowState[i] = "working";
+          }
+        }, 260 * i + 540 * s + 160);
+        timers.push(id);
+      });
+    });
+  }
+
+  function openDrawer(idx, showDraft) {
+    if (idx < 0 || idx >= DATA.rows.length) return;
+    activeIdx = idx;
+    var item = DATA.rows[idx];
+
+    Array.prototype.forEach.call(rowsEl.querySelectorAll(".row-item"), function (row, i) {
+      if (i === idx) row.classList.add("active");
+      else row.classList.remove("active");
+    });
+
+    drawerKicker.textContent = "Proof Inspector · Row " + (idx + 1) + " of " + DATA.rows.length + " · " + item.id;
+    drawerTitle.textContent = item.name;
+
+    drawerBadges.textContent = "";
+    var sevCls = item.severity === "high" ? "badge-high" : (item.severity === "medium" ? "badge-medium" : "badge-low");
+    drawerBadges.appendChild(el("span", "badge " + sevCls, item.badge));
+    drawerBadges.appendChild(el("span", "badge badge-neutral", item.amount_text));
+    drawerBadges.appendChild(el("span", "badge badge-neutral", item.impact));
+
+    drawerCitation.textContent = "";
+    var cStrong = el("strong", "", "Source Citation: ");
+    drawerCitation.appendChild(cStrong);
+    drawerCitation.appendChild(document.createTextNode(item.citation));
+
+    drawerSummary.textContent = item.summary;
+
+    drawerCompare.textContent = "";
+    item.checks.forEach(function (chk) {
+      var field = chk[0], leftVal = chk[1], rightVal = chk[2], state = chk[3];
+      var card = el("div", "compare-card " + state);
+      var top = el("div", "compare-top");
+      top.appendChild(el("span", "compare-field", field));
+      var stCls = state === "match" ? "state-match" : (state === "missing" ? "state-missing" : "state-mismatch");
+      top.appendChild(el("span", "state-pill " + stCls, state));
+
+      var grid = el("div", "side-grid");
+      var lBox = el("div", "side-box");
+      lBox.appendChild(el("div", "side-label", DATA.left_doc));
+      lBox.appendChild(el("div", "side-val", leftVal));
+
+      var rBox = el("div", "side-box");
+      rBox.appendChild(el("div", "side-label", DATA.right_doc));
+      rBox.appendChild(el("div", "side-val", rightVal));
+
+      grid.appendChild(lBox);
+      grid.appendChild(rBox);
+      card.appendChild(top);
+      card.appendChild(grid);
+      drawerCompare.appendChild(card);
+    });
+
+    draftMeta.textContent = "";
+    draftMeta.appendChild(el("strong", "", "To: "));
+    draftMeta.appendChild(document.createTextNode(item.draft_to));
+    draftMeta.appendChild(document.createElement("br"));
+    draftMeta.appendChild(el("strong", "", "Subject: "));
+    draftMeta.appendChild(document.createTextNode(item.draft_subject));
+    draftPre.textContent = item.draft_body;
+    copyFeedback.textContent = "";
+
+    draftPanel.hidden = !showDraft;
+    toggleDraftBtn.textContent = showDraft ? "Hide Action Draft" : DATA.draft_label;
+
+    backdrop.hidden = false;
+    drawer.hidden = false;
+    requestAnimationFrame(function () {
+      backdrop.classList.add("open");
+      drawer.classList.add("open");
+      drawerClose.focus();
+    });
+  }
+
+  function closeDrawer() {
+    backdrop.classList.remove("open");
+    drawer.classList.remove("open");
+    setTimeout(function () {
+      if (!drawer.classList.contains("open")) {
+        backdrop.hidden = true;
+        drawer.hidden = true;
+      }
+    }, 220);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyCurrentDraft() {
+    if (activeIdx < 0) return;
+    var item = DATA.rows[activeIdx];
+    var fullText = "To: " + item.draft_to + "\nSubject: " + item.draft_subject + "\n\n" + item.draft_body;
+    function done(ok) {
+      copyFeedback.textContent = ok ? "Copied sample draft!" : "Select text to copy manually.";
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(fullText).then(function () {
+        done(true);
+      }).catch(function () {
+        done(fallbackCopy(fullText));
+      });
+    } else {
+      done(fallbackCopy(fullText));
+    }
+  }
+
+  function csvCell(val) {
+    var s = String(val === null || val === undefined ? "" : val);
+    if (/^[=+\-\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function downloadCsv() {
+    var headers = ["Ref ID", "Item", "Currency", "Amount", "Finding", "Flag Type", "Severity", "Source Citation", "Impact", "Status"];
+    var lines = [headers.map(csvCell).join(",")];
+    DATA.rows.forEach(function (item, idx) {
+      var st = rowState[idx] === "done" ? DATA.statuses[DATA.statuses.length - 1] : (rowState[idx] === "working" ? DATA.statuses[0] : "Pending");
+      lines.push([
+        item.id,
+        item.name,
+        DATA.currency,
+        item.amount_num.toFixed(2),
+        item.note,
+        item.badge,
+        item.severity,
+        item.citation,
+        item.impact,
+        st
+      ].map(csvCell).join(","));
+    });
+    var csv = "\uFEFF" + lines.join("\r\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = DATA.slug + "-sample-export.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    progressLabel.textContent = "Downloaded " + DATA.slug + "-sample-export.csv (client-side, zero network calls).";
+  }
+
+  goBtn.addEventListener("click", runDemo);
+  resetBtn.addEventListener("click", resetDemo);
+  exportBtn.addEventListener("click", downloadCsv);
+  drawerClose.addEventListener("click", closeDrawer);
+  backdrop.addEventListener("click", closeDrawer);
+  toggleDraftBtn.addEventListener("click", function () {
+    var opening = draftPanel.hidden;
+    draftPanel.hidden = !opening;
+    toggleDraftBtn.textContent = opening ? "Hide Action Draft" : DATA.draft_label;
+    if (opening) draftPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
-});
+  hideDraftBtn.addEventListener("click", function () {
+    draftPanel.hidden = true;
+    toggleDraftBtn.textContent = DATA.draft_label;
+  });
+  copyDraftBtn.addEventListener("click", copyCurrentDraft);
+  prevRowBtn.addEventListener("click", function () {
+    openDrawer((activeIdx - 1 + DATA.rows.length) % DATA.rows.length, false);
+  });
+  nextRowBtn.addEventListener("click", function () {
+    openDrawer((activeIdx + 1) % DATA.rows.length, false);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
+  });
+
+  renderRows();
+  updateProgress();
+})();
 </script>
 </body>
 </html>
